@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Production build output
+dist/
+
+# Environment & local files
+.env
+.env.*
+*.local
+.DS_Store
+
+# Duplicate original root photos (served assets live in public/images/)
+/*.png

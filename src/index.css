@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-obsidian text-ivory font-body antialiased;
+    overflow-x: clip;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #F3E5AB, #D4AF37, #9E7B1F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold shimmer button */
+  .btn-gold {
+    @apply relative overflow-hidden px-6 py-2.5 font-body font-semibold text-sm tracking-widest text-obsidian uppercase transition-all duration-300;
+    background: linear-gradient(135deg, #F3E5AB, #D4AF37, #9E7B1F);
+    border-radius: 2px;
+  }
+
+  /* Secondary liquid-glass button */
+  .btn-liquid-glass {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 font-body text-xs sm:text-sm tracking-widest uppercase text-ivory/85 hover:text-gold transition-all duration-300 backdrop-blur-md;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.14), 0 4px 20px rgba(0, 0, 0, 0.25);
+    border-radius: 2px;
+  }
+
+  .btn-liquid-glass:hover {
+    background: rgba(212, 175, 55, 0.08);
+    border-color: rgba(212, 175, 55, 0.55);
+    box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.25), 0 0 20px rgba(212, 175, 55, 0.16);
+  }
+
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 300%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-gold:hover::before {
+    left: 100%;
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.5);
+    transform: translateY(-1px);
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: rgba(22, 22, 26, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 4px;
+  }
+
+  /* Hairline gold divider */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+  }
+
+  /* Nav link hover underline */
+  .nav-link {
+    @apply relative font-body text-sm tracking-widest uppercase text-warm-gray transition-colors duration-300 hover:text-ivory;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #F3E5AB, #D4AF37);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link.active {
+    @apply text-gold;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0D0D0F;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+  }
+}
+
+@layer utilities {
+  .tracking-luxury {
+    letter-spacing: 0.25em;
+  }
+
+  .tracking-wider-xl {
+    letter-spacing: 0.35em;
+  }
+}
+
+/* ── Seamless marquee ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ── Service card image zoom on hover ── */
+.service-card:hover .service-img {
+  transform: scale(1.07);
+}
+
+.service-img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ── Gold star rating ── */
+.star-rating {
+  color: #D4AF37;
+  letter-spacing: 0.1em;
+}
+
+/* ── Vignette overlay ── */
+.vignette-dark {
+  background: linear-gradient(
+    to right,
+    rgba(13, 13, 15, 0.92) 0%,
+    rgba(13, 13, 15, 0.70) 45%,
+    rgba(13, 13, 15, 0.20) 100%
+  );
+}
+
+.vignette-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 15, 1) 0%,
+    rgba(13, 13, 15, 0.4) 30%,
+    transparent 60%
+  );
+}
