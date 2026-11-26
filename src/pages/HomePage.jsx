@@ -1,12 +1,13 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import SalonScrollBackdrop from '../components/SalonScrollBackdrop'
 import BlurText from '../components/reactbits/BlurText'
 import TextLoop from '../components/reactbits/TextLoop'
 import TiltedCard from '../components/reactbits/TiltedCard'
-import GlareHover from '../components/reactbits/GlareHover'
 import AnimatedContent from '../components/reactbits/AnimatedContent'
+import PeekRating from '../components/reactbits/PeekRating'
+import LuxuryHoldButton from '../components/LuxuryHoldButton'
 import { useModal } from '../context/ModalContext'
 import { getPreviewByLabel } from '../data/navigation'
 import { assetUrl } from '../utils/assetUrl'
@@ -213,22 +214,16 @@ function HeroSection({ onBook }) {
             rituals in an atmosphere crafted for pure indulgence.
           </motion.p>
 
-          {/* CTAs — GlareHover primary + liquid-glass secondary */}
-          <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4 sm:gap-5">
-            <GlareHover
-              variant="sheen"
-              glareColor="#F3E5AB"
-              glareOpacity={0.45}
-              borderRadius="2px"
-              borderColor="rgba(243,229,171,0.35)"
-              className="shadow-gold-glow-sm hover:shadow-gold-glow transition-shadow duration-300"
-            >
-              <button type="button" onClick={onBook} className="btn-gold px-7 sm:px-8 py-3.5 text-sm">
-                Book Appointment
-              </button>
-            </GlareHover>
+          {/* CTAs — LuxuryHoldButton primary + liquid-glass secondary */}
+          <motion.div variants={fadeUp} className="flex flex-wrap items-start gap-4 sm:gap-5">
+            <LuxuryHoldButton
+              label="Hold to Book"
+              doneLabel="Opening..."
+              onHold={onBook}
+              hintAlign="left"
+            />
 
-            <Link to="/about" className="btn-liquid-glass group px-6 py-3.5">
+            <Link to="/about" className="btn-liquid-glass group px-6 h-[52px]">
               Explore Our Story
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
@@ -565,9 +560,13 @@ function QuickNavSection({ onPreview }) {
 }
 
 /* ═══════════════════════════════════════════════════
-   SECTION 6a — TESTIMONIALS (AnimatedContent)
+   SECTION 6a — TESTIMONIALS (PeekRating)
 ═══════════════════════════════════════════════════ */
+const EXPERIENCE_LABELS = ['Fair', 'Good', 'Refined', 'Luxurious', 'Pure Artistry']
+
 function TestimonialsSection() {
+  const [experienceRating, setExperienceRating] = useState(0)
+
   return (
     <section className="relative z-10 py-20 md:py-28 px-6 lg:px-10">
       <div className="max-w-7xl mx-auto">
@@ -596,8 +595,15 @@ function TestimonialsSection() {
         >
           {TESTIMONIALS.map((t, i) => (
             <div key={i} className="glass-card p-7 sm:p-8 flex flex-col h-full">
-              <div className="star-rating text-sm mb-4" aria-label={`${t.stars} out of 5 stars`}>
-                {'★'.repeat(t.stars)}
+              <div className="mb-3">
+                <PeekRating
+                  readOnly
+                  value={t.stars}
+                  count={5}
+                  size={18}
+                  activeColor="#D4AF37"
+                  idleColor="#3A352A"
+                />
               </div>
 
               <span className="font-display text-5xl text-gold/20 leading-none mb-2 select-none" aria-hidden="true">
@@ -622,13 +628,67 @@ function TestimonialsSection() {
             </div>
           ))}
         </AnimatedContent>
+
+        {/* Interactive Client Experience Rating Card — overflow-visible keeps PeekRating tooltips unclipped */}
+        <AnimatedContent
+          distance={32}
+          blur={4}
+          threshold={0.15}
+          className="mt-10 sm:mt-12"
+        >
+          <div className="glass-card overflow-visible p-8 sm:p-10 max-w-2xl mx-auto text-center">
+            <p className="font-body text-[11px] tracking-luxury uppercase text-gold/70 mb-2">
+              Interactive Preview
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-ivory mb-2">
+              How Does This Luxury Experience Feel?
+            </h3>
+            <p className="font-body text-xs sm:text-sm text-warm-gray/80 mb-3">
+              Hover or tap a star below to rate this showcase.
+            </p>
+
+            <div className="flex justify-center overflow-visible py-1">
+              <PeekRating
+                defaultValue={0}
+                count={5}
+                shape="star"
+                size={32}
+                labels={EXPERIENCE_LABELS}
+                activeColor="#D4AF37"
+                idleColor="#3A352A"
+                tipColor="#16161A"
+                tipTextColor="#F3E5AB"
+                lift={7}
+                magnify={1.18}
+                popScale={1.3}
+                showTip={true}
+                allowClear={true}
+                onChange={setExperienceRating}
+                ariaLabel="Rate the Artistry Salon luxury experience"
+                className="peek-rating-luxury"
+              />
+            </div>
+
+            <div className="min-h-[24px] mt-4 flex items-center justify-center">
+              {experienceRating > 0 ? (
+                <p className="font-body text-sm text-gold-light tracking-wide">
+                  Thank you — rated {experienceRating}/5 ({EXPERIENCE_LABELS[experienceRating - 1]})!
+                </p>
+              ) : (
+                <p className="font-body text-xs text-warm-gray/50 italic">
+                  Select a star rating to share your impression
+                </p>
+              )}
+            </div>
+          </div>
+        </AnimatedContent>
       </div>
     </section>
   )
 }
 
 /* ═══════════════════════════════════════════════════
-   SECTION 6b — FINAL GOLD CTA BANNER (GlareHover)
+   SECTION 6b — FINAL GOLD CTA BANNER (HoldButton)
 ═══════════════════════════════════════════════════ */
 function CTABanner({ onBook }) {
   return (
@@ -671,25 +731,14 @@ function CTABanner({ onBook }) {
           entirely around you — from the moment you arrive to the final reveal.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
-          <GlareHover
-            variant="sheen"
-            glareColor="#F3E5AB"
-            glareOpacity={0.45}
-            borderRadius="2px"
-            borderColor="rgba(243,229,171,0.35)"
-            className="shadow-gold-glow-sm hover:shadow-gold-glow transition-shadow duration-300"
-          >
-            <button
-              type="button"
-              onClick={onBook}
-              className="btn-gold px-10 py-4 text-sm"
-            >
-              Reserve Your Chair
-            </button>
-          </GlareHover>
+        <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center gap-4 sm:gap-5">
+          <LuxuryHoldButton
+            label="Hold to Reserve Chair"
+            doneLabel="Reserved ✨"
+            onHold={onBook}
+          />
 
-          <Link to="/about" className="btn-liquid-glass px-8 py-4">
+          <Link to="/about" className="btn-liquid-glass px-8 h-[52px]">
             Learn About Us
           </Link>
         </div>

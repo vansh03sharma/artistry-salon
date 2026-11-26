@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
-import Silk from './reactbits/Silk'
+import Antigravity from './reactbits/Antigravity'
 
 /* ─────────────────────────────────────────────
    Spring config — buttery smooth, no overshoot
@@ -275,15 +275,14 @@ function BokehOrbs({ scrollYProgress }) {
 
 /* ─────────────────────────────────────────────
    Main Export — SalonScrollBackdrop
-   Layers React Bits WebGL Silk + Scroll SVG backdrop
+   Mounts golden React Bits <Antigravity /> + scroll-linked SVG backdrop
 ───────────────────────────────────────────── */
 export default function SalonScrollBackdrop() {
   const shouldReduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
 
-  // Scroll-reactive depth drift on the WebGL Silk canvas layer (GPU transform + opacity)
-  const silkY = useSpring(useTransform(scrollYProgress, [0, 1], ['0%', '-6%']), SPRING_SLOW)
-  const silkOpacity = useTransform(scrollYProgress, [0, 0.35, 0.85, 1], [0.34, 0.38, 0.36, 0.32])
+  // Gentle vertical parallax offset on scroll so both cursor & scrolling animate the field
+  const particleY = useSpring(useTransform(scrollYProgress, [0, 1], ['0%', '-5%']), SPRING_SLOW)
 
   if (shouldReduceMotion) {
     return (
@@ -291,18 +290,25 @@ export default function SalonScrollBackdrop() {
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
         aria-hidden="true"
       >
-        <div className="absolute inset-0 opacity-[0.32]">
-          <Silk
-            color="#1E170A"
-            sheenColor="#D4AF37"
-            speed={2.0}
-            scale={1.15}
-            sheen={0.5}
-            glow={0.25}
-            depth={0.5}
-            mouseInteraction={false}
-            clickRipple={false}
-            paused={true}
+        <div className="absolute inset-0">
+          <Antigravity
+            colors={['#F3E5AB', '#D4AF37', '#99771E']}
+            colorMode="conic"
+            colorSpeed={0.04}
+            count={1100}
+            particleShape="capsule"
+            particleSize={0.85}
+            magnetRadius={8.5}
+            ringRadius={6.5}
+            waveAmplitude={0.9}
+            waveCount={3}
+            waveSpeed={0.35}
+            ambient={0.18}
+            opacity={0.32}
+            lerpSpeed={0.045}
+            autoAnimate={false}
+            interactive={false}
+            clickBurst={false}
             intro={false}
           />
         </div>
@@ -323,33 +329,39 @@ export default function SalonScrollBackdrop() {
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Layer 0: React Bits WebGL Silk shader (~0.35 opacity, dark bronze-gold) */}
+      {/* Layer 0: Golden WebGL2 React Bits Antigravity particle field */}
       <motion.div
-        className="absolute inset-x-0 -top-[4%] h-[112%]"
-        style={{ y: silkY, opacity: silkOpacity }}
+        className="absolute inset-x-0 -top-[3%] h-[108%] pointer-events-none"
+        style={{ y: particleY }}
       >
-        <Silk
-          color="#1E170A"
-          sheenColor="#D4AF37"
-          speed={2.0}
-          scale={1.18}
-          sheen={0.58}
-          glow={0.3}
-          depth={0.55}
-          noiseIntensity={1.1}
-          mouseInteraction={true}
-          interactionStrength={0.65}
-          clickRipple={false}
+        <Antigravity
+          colors={['#F3E5AB', '#D4AF37', '#99771E']}
+          colorMode="conic"
+          colorSpeed={0.04}
+          count={1100}
+          particleShape="capsule"
+          particleSize={0.85}
+          magnetRadius={8.5}
+          ringRadius={6.5}
+          waveAmplitude={0.9}
+          waveCount={3}
+          waveSpeed={0.35}
+          ambient={0.18}
+          opacity={0.48}
+          lerpSpeed={0.045}
+          autoAnimate={true}
+          interactive={true}
+          clickBurst={true}
         />
       </motion.div>
 
       {/* Layer 3: Bokeh orbs */}
       <BokehOrbs scrollYProgress={scrollYProgress} />
 
-      {/* Layer 1: SVG silk ribbons */}
+      {/* Layer 1: Scroll-driven SVG golden silk lines */}
       <GoldenRibbons scrollYProgress={scrollYProgress} />
 
-      {/* Layer 2: Salon motif icons */}
+      {/* Layer 2: Minimalist salon motif icons */}
       <ScissorIcon scrollYProgress={scrollYProgress} />
       <CombLeafIcon scrollYProgress={scrollYProgress} />
       <SparkleCluster scrollYProgress={scrollYProgress} />

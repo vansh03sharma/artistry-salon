@@ -162,14 +162,24 @@ const AnimatedContent = ({
         return;
       }
 
+      const revealIfVisible = () => {
+        const rect = el.getBoundingClientRect();
+        const limit = (scroller instanceof HTMLElement ? scroller.clientHeight : window.innerHeight) * (1 - threshold * 0.5);
+        if (rect.top <= limit && rect.bottom >= 0) {
+          tl.play();
+        }
+      };
+
       ScrollTrigger.create({
         trigger: el,
         scroller,
         start,
         once,
         onEnter: () => tl.play(),
+        onEnterBack: once ? () => tl.play() : undefined,
         onRefresh: self => {
-          if (once && self.progress > 0) tl.play();
+          if (once && (self.progress > 0 || self.isActive)) tl.play();
+          else if (once) revealIfVisible();
         },
         onLeaveBack: once
           ? undefined
@@ -178,6 +188,8 @@ const AnimatedContent = ({
               tl.reverse();
             }
       });
+
+      revealIfVisible();
     }, el);
 
     return () => ctx.revert();

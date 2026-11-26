@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import GlareHover from './reactbits/GlareHover'
+import LuxuryHoldButton from './LuxuryHoldButton'
 
 const SERVICES = [
   'Hair Styling & Blowout',
@@ -51,12 +51,12 @@ export default function BookingModal({ isOpen, onClose, initialService = '' }) {
   }
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e?.preventDefault()
     setLoading(true)
     setTimeout(() => {
       setLoading(false)
       setSubmitted(true)
-    }, 1200)
+    }, 650)
   }
 
   const handleClose = () => {
@@ -131,6 +131,8 @@ export default function BookingModal({ isOpen, onClose, initialService = '' }) {
 }
 
 function BookingContent({ form, handleChange, handleSubmit, submitted, loading, onClose }) {
+  const formRef = useRef(null)
+
   return (
     <div>
       {/* Header */}
@@ -182,6 +184,7 @@ function BookingContent({ form, handleChange, handleSubmit, submitted, loading, 
         ) : (
           <motion.form
             key="form"
+            ref={formRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             onSubmit={handleSubmit}
@@ -264,33 +267,18 @@ function BookingContent({ form, handleChange, handleSubmit, submitted, loading, 
               />
             </div>
 
-            {/* Submit */}
+            {/* Submit — HoldButton */}
             <div className="pt-2">
-              <GlareHover
-                variant="sheen"
-                glareColor="#F3E5AB"
-                glareOpacity={0.45}
-                width="100%"
-                borderRadius="2px"
-                borderColor="rgba(243,229,171,0.3)"
-              >
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn-gold w-full text-center flex items-center justify-center gap-2 disabled:opacity-75"
-                >
-                  {loading ? (
-                    <>
-                      <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                      </svg>
-                      Processing...
-                    </>
-                  ) : 'Request Appointment'}
-                </button>
-              </GlareHover>
-              <p className="font-body text-xs text-warm-gray/50 text-center mt-4">
+              <LuxuryHoldButton
+                label={loading ? 'Confirming...' : 'Hold to Confirm'}
+                doneLabel="Request Sent ✓"
+                disabled={loading}
+                onInvalidTap={() => !(formRef.current?.reportValidity() ?? true)}
+                onHold={() => handleSubmit()}
+                wrapperClassName="w-full"
+                className="w-full"
+              />
+              <p className="font-body text-xs text-warm-gray/50 text-center mt-2">
                 We'll confirm your appointment within 24 hours.
               </p>
             </div>

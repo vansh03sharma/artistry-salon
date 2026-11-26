@@ -49,6 +49,22 @@
     box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.25), 0 0 20px rgba(212, 175, 55, 0.16);
   }
 
+  /* Luxury HoldButton integration */
+  .btn-hold-luxury {
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Gold border polish on PeekRating floating tooltip */
+  .peek-rating-luxury .peek-rating__tip {
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+
   .btn-gold::before {
     content: '';
     position: absolute;

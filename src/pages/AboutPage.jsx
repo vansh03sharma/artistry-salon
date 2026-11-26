@@ -12,8 +12,8 @@ import SalonScrollBackdrop from '../components/SalonScrollBackdrop'
 import ScrollReveal from '../components/reactbits/ScrollReveal'
 import AnimatedContent from '../components/reactbits/AnimatedContent'
 import ScrollExpand from '../components/reactbits/ScrollExpand'
-import GlareHover from '../components/reactbits/GlareHover'
 import BlurText from '../components/reactbits/BlurText'
+import LuxuryHoldButton from '../components/LuxuryHoldButton'
 import { useModal } from '../context/ModalContext'
 import { getPreviewByLabel } from '../data/navigation'
 import { assetUrl } from '../utils/assetUrl'
@@ -575,28 +575,17 @@ function StudioBanner({ onBook, onPreviewServices }) {
             oils that greets you at the door.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
-            <GlareHover
-              variant="sheen"
-              glareColor="#F3E5AB"
-              glareOpacity={0.45}
-              borderRadius="2px"
-              borderColor="rgba(243,229,171,0.35)"
-              className="shadow-gold-glow-sm hover:shadow-gold-glow transition-shadow duration-300"
-            >
-              <button
-                type="button"
-                onClick={onBook}
-                className="btn-gold px-10 py-4 text-sm"
-              >
-                Book Your Visit
-              </button>
-            </GlareHover>
+          <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center gap-4 sm:gap-5">
+            <LuxuryHoldButton
+              label="Hold to Reserve Chair"
+              doneLabel="Reserved ✨"
+              onHold={onBook}
+            />
 
             <button
               type="button"
               onClick={onPreviewServices}
-              className="btn-liquid-glass px-8 py-4"
+              className="btn-liquid-glass px-8 h-[52px]"
             >
               Explore Services
             </button>
