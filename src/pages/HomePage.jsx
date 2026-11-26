@@ -138,11 +138,11 @@ function HeroSection({ onBook }) {
   const heroRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const imgScale = useSpring(useTransform(scrollYProgress, [0, 1], [1, 1.12]), { stiffness: 60, damping: 25 })
-  const imgOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0.3])
+  const imgOpacity = useTransform(scrollYProgress, [0, 0.7], [0.76, 0.24])
   const textY = useTransform(scrollYProgress, [0, 1], [0, 72])
 
   return (
-    <section ref={heroRef} className="relative min-h-[100svh] flex items-center overflow-hidden bg-obsidian">
+    <section ref={heroRef} className="relative min-h-[100svh] flex items-center overflow-hidden bg-transparent">
       {/* Parallax hero image */}
       <motion.div
         className="absolute inset-0 z-0"
@@ -759,7 +759,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Fixed scroll backdrop with WebGL Silk + SVG silk ribbons — z-0 */}
+      {/* Fixed scroll backdrop with WebGL SideRays + SVG silk ribbons — z-0 */}
       <SalonScrollBackdrop />
 
       {/* Page content — relative z-10 */}

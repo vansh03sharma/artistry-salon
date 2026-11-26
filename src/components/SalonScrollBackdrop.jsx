@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
-import Antigravity from './reactbits/Antigravity'
+import SideRays from './reactbits/SideRays'
 
 /* ─────────────────────────────────────────────
    Spring config — buttery smooth, no overshoot
@@ -275,14 +275,14 @@ function BokehOrbs({ scrollYProgress }) {
 
 /* ─────────────────────────────────────────────
    Main Export — SalonScrollBackdrop
-   Mounts golden React Bits <Antigravity /> + scroll-linked SVG backdrop
+   Mounts golden React Bits <SideRays /> + scroll-linked SVG backdrop
 ───────────────────────────────────────────── */
 export default function SalonScrollBackdrop() {
   const shouldReduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
 
-  // Gentle vertical parallax offset on scroll so both cursor & scrolling animate the field
-  const particleY = useSpring(useTransform(scrollYProgress, [0, 1], ['0%', '-5%']), SPRING_SLOW)
+  // Gentle vertical parallax offset on scroll so both cursor & scrolling animate the rays
+  const raysY = useSpring(useTransform(scrollYProgress, [0, 1], ['0%', '-4%']), SPRING_SLOW)
 
   if (shouldReduceMotion) {
     return (
@@ -291,25 +291,25 @@ export default function SalonScrollBackdrop() {
         aria-hidden="true"
       >
         <div className="absolute inset-0">
-          <Antigravity
-            colors={['#F3E5AB', '#D4AF37', '#99771E']}
-            colorMode="conic"
-            colorSpeed={0.04}
-            count={1100}
-            particleShape="capsule"
-            particleSize={0.85}
-            magnetRadius={8.5}
-            ringRadius={6.5}
-            waveAmplitude={0.9}
-            waveCount={3}
-            waveSpeed={0.35}
-            ambient={0.18}
-            opacity={0.32}
-            lerpSpeed={0.045}
-            autoAnimate={false}
-            interactive={false}
-            clickBurst={false}
+          <SideRays
+            rayColor1="#F3E5AB"
+            rayColor2="#D4AF37"
+            blend={0.55}
+            origin="top-right"
+            speed={0}
+            intensity={1.75}
+            spread={2.4}
+            density={5}
+            sharpness={0.52}
+            tilt={-4}
+            falloff={1.05}
+            glow={0.85}
+            saturation={1}
+            dust={0.25}
+            followMouse={false}
             intro={false}
+            lightMode={false}
+            opacity={0.55}
           />
         </div>
         <div
@@ -329,29 +329,31 @@ export default function SalonScrollBackdrop() {
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Layer 0: Golden WebGL2 React Bits Antigravity particle field */}
+      {/* Layer 0: Golden WebGL2 React Bits SideRays volumetric lighting */}
       <motion.div
         className="absolute inset-x-0 -top-[3%] h-[108%] pointer-events-none"
-        style={{ y: particleY }}
+        style={{ y: raysY }}
       >
-        <Antigravity
-          colors={['#F3E5AB', '#D4AF37', '#99771E']}
-          colorMode="conic"
-          colorSpeed={0.04}
-          count={1100}
-          particleShape="capsule"
-          particleSize={0.85}
-          magnetRadius={8.5}
-          ringRadius={6.5}
-          waveAmplitude={0.9}
-          waveCount={3}
-          waveSpeed={0.35}
-          ambient={0.18}
-          opacity={0.48}
-          lerpSpeed={0.045}
-          autoAnimate={true}
-          interactive={true}
-          clickBurst={true}
+        <SideRays
+          rayColor1="#F3E5AB"
+          rayColor2="#D4AF37"
+          blend={0.55}
+          origin="top-right"
+          speed={2.0}
+          intensity={2.15}
+          spread={2.4}
+          density={5}
+          sharpness={0.54}
+          tilt={-4}
+          falloff={1.0}
+          glow={0.9}
+          saturation={1}
+          dust={0.45}
+          followMouse={true}
+          mouseInfluence={0.42}
+          intro={true}
+          lightMode={false}
+          opacity={0.82}
         />
       </motion.div>
 

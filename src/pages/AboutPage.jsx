@@ -105,13 +105,13 @@ function PageHeader() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const imgScale = useSpring(useTransform(scrollYProgress, [0, 1], [1, 1.1]), { stiffness: 55, damping: 24 })
-  const imgOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.25])
+  const imgOpacity = useTransform(scrollYProgress, [0, 0.8], [0.75, 0.22])
   const textY = useTransform(scrollYProgress, [0, 1], [0, 68])
 
   return (
     <section
       ref={ref}
-      className="relative min-h-[72vh] flex items-center justify-center overflow-hidden bg-obsidian"
+      className="relative min-h-[72vh] flex items-center justify-center overflow-hidden bg-transparent"
     >
       {/* Background — parallax artisan styling tools image */}
       <motion.div
@@ -127,7 +127,7 @@ function PageHeader() {
       </motion.div>
 
       {/* Vignettes */}
-      <div className="absolute inset-0 z-10 bg-obsidian/75" />
+      <div className="absolute inset-0 z-10 bg-obsidian/65" />
       <div className="absolute inset-0 z-10 vignette-bottom" />
 
       {/* Subtle golden portal ambient light glow behind header */}
@@ -608,7 +608,7 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Fixed scroll backdrop with WebGL Silk + SVG silk ribbons — z-0 */}
+      {/* Fixed scroll backdrop with WebGL SideRays + SVG silk ribbons — z-0 */}
       <SalonScrollBackdrop />
 
       {/* Page content — overflow-x-clip keeps sticky ScrollExpand working cleanly */}
