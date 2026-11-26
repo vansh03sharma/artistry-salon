@@ -641,7 +641,7 @@ function CTABanner({ onBook }) {
           className="w-full h-full object-cover object-center"
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-obsidian/88" />
+        <div className="absolute inset-0 bg-obsidian/90" />
       </div>
 
       {/* Gold border frame */}

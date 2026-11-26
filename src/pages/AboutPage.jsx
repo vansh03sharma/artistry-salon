@@ -127,7 +127,7 @@ function PageHeader() {
       </motion.div>
 
       {/* Vignettes */}
-      <div className="absolute inset-0 z-10 bg-obsidian/72" />
+      <div className="absolute inset-0 z-10 bg-obsidian/75" />
       <div className="absolute inset-0 z-10 vignette-bottom" />
 
       {/* Subtle golden portal ambient light glow behind header */}
@@ -218,7 +218,7 @@ function BrandStory() {
           >
             {/* Offset gold border frame */}
             <div
-              className="absolute -top-3 -left-3 sm:-top-5 sm:-left-5 w-full h-full border border-gold/22 rounded-sm pointer-events-none z-10"
+              className="absolute -top-3 -left-3 sm:-top-5 sm:-left-5 w-full h-full border border-gold/25 rounded-sm pointer-events-none z-10"
               aria-hidden="true"
             />
             <div
@@ -513,7 +513,7 @@ function FounderSpotlight() {
                 {['15 Yrs Experience', 'Vidal Sassoon Trained', 'Bridal Specialist', 'Colour Authority'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 border border-gold/18 font-body text-[10px] tracking-widest uppercase text-warm-gray/75 rounded-sm"
+                    className="px-3 py-1 border border-gold/20 font-body text-[10px] tracking-widest uppercase text-warm-gray/75 rounded-sm"
                   >
                     {tag}
                   </span>
